@@ -1,0 +1,36 @@
+// 本文件为本地知识库的数据模板，可参考如下示例添加知识点与常见问题问答。
+// 支持纯文本，markdown，结构化知识片段等。
+// 可以配合RAG智能检索和问答。
+
+【知识示例】
+标题: 通义千问模型支持哪些类型？
+内容: 通义千问支持多种对话和推理模型，包括qwen-turbo、qwen-max、qwen-plus等型号。实际项目默认采用qwen-max，适合大部分通用问答场景。
+
+【FAQ】
+Q: 如何添加新文档到知识库？
+A: 可将txt/pdf/docx/md文件放入 knowledge/docs/ 目录，然后通过API或前端“添加文档”功能进行嵌入。
+
+Q: 向量数据库用的什么技术？
+A: 系统默认使用Chroma库作为本地向量数据库，结合HuggingFace的MiniLM模型做嵌入。
+
+【说明】
+- 每条知识可用“标题+内容”的形式录入，也可以直接写一段知识点文本。
+- 支持中英文混写。
+- 支持Markdown排版，示例：
+
+---
+## 如何切换嵌入模型？
+
+可在 config.py 里设置 `EMBEDDING_MODEL` 字段，如：
+```
+EMBEDDING_MODEL = "all-MiniLM-L6-v2"
+```
+该模型兼容本地CPU运行且嵌入速度较快。
+
+---
+
+【更多范例】
+- 项目启动端口为 8087，见 config.py 中 API_PORT。
+- 知识库路径为 knowledge/docs/，向量DB路径为 knowledge/vector_db/。
+
+

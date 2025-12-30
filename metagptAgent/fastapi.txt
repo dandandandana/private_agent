@@ -1,0 +1,75 @@
+/**
+ * MetaGPT Agent 后端接口文档（前端调用说明）
+ * ========================================
+ *
+ * 后端基于 FastAPI，已支持 CORS 跨域，前端可直接通过 HTTP 请求调用接口。
+ * 主要接口如下：
+ *
+ * 1. 初始化配置接口
+ *    GET /api/init
+ *    ----------------
+ *    用途: 获取后端初始化配置信息，如模型名称、是否启用深度思考等。
+ *    返回示例:
+ *    {
+ *      "project": "项目名称",
+ *      "llm_model": "模型名称",
+ *      "llm_deep_thinking": true,
+ *      "llm_enable_search": false,
+ *      "summary_length": 80,
+ *      "summary_enabled": true
+ *    }
+ *
+ *    前端调用样例:
+ *    fetch(`${baseUrl}/api/init`).then(res => res.json()).then(data => ...);
+ *
+ * 2. 聊天对话接口
+ *    POST /api/chat
+ *    ----------------
+ *    用途: 向Agent发送消息并获取回复，支持历史同步
+ *
+ *    请求参数 (JSON):
+ *    {
+ *      "user_input": "用户输入内容",
+ *      // 可选，如果要同步历史会话，请按照以下结构传递列表
+ *      "messages": [
+ *         { "role": "user", "content": "你好" },
+ *         { "role": "ai", "content": "你好，请问有什么可以帮助您的？" },
+ *         ...
+ *      ]
+ *    }
+ *
+ *    返回数据 (JSON):
+ *    {
+ *      "reply": "Agent的回复文本"
+ *    }
+ *
+ *    前端调用样例:
+ *    fetch(`${baseUrl}/api/chat`, {
+ *      method: 'POST',
+ *      headers: { 'Content-Type': 'application/json' },
+ *      body: JSON.stringify({ user_input: '你好', messages: [...] })
+ *    }).then(res => res.json()).then(data => ...);
+ *
+ *    内置快捷指令(直接发送user_input内容):
+ *      - 'exit'或'quit': 退出会话
+ *      - 'deep': 开关深度思考
+ *      - 'net': 开关联网搜索
+ *
+ * 3. 健康检查接口
+ *    GET /api/ping
+ *    ----------------
+ *    用途: 检查后端API是否存活
+ *
+ *    返回:
+ *    { "status": "ok" }
+ *
+ *    前端调用样例:
+ *    fetch(`${baseUrl}/api/ping`).then(res => res.json()).then(data => ...);
+ *
+ * ========================================
+ * 备注:
+ * - 所有接口均支持跨域，baseUrl 为后端服务器地址
+ * - 推荐前端处理网络异常和状态管理
+ * - 可在issue/文档区获取最新API说明
+ */
+

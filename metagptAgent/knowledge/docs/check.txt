@@ -1,0 +1,49 @@
+{
+  "agent_types": [
+    {
+      "name": "intent",
+      "desc": "意图识别/总结，分析用户本次输入的核心需求和意图，辅助后续分派合适agent。"
+    },
+    {
+      "name": "check",
+      "desc": "智能判别调用哪些agent（如知识库、RAG、merge_search等），输出需要顺序执行的agent列表，通常基于意图。"
+    },
+    {
+      "name": "knowledge",
+      "desc": "本地知识库检索，回答用户与本地知识、文档、资料相关的问题。"
+    },
+    {
+      "name": "rag",
+      "desc": "基于语义/向量检索的知识增强，支持更复杂的文本相似度查询和问答，适用于'语义检索'、'向量库'等场景。"
+    },
+    {
+      "name": "merge_search",
+      "desc": "聚合多网页/外部搜索，自动抓取外部信息并摘要整理，适合获取互联网上最新外部数据。"
+    },
+    {
+      "name": "view_web",
+      "desc": "直接提取并总结页面URL指定的内容，主要处理包含 http/https 链接的场景。"
+    },
+    {
+      "name": "summary",
+      "desc": "对已有信息进行梳理、归纳、精炼呈现，通常在各agent输出的基础上由主流程统一完成（不单独走summary_agent）。"
+    },
+    {
+      "name": "chat",
+      "desc": "普通对话（已在主流程/CheckTool逻辑中禁用，仅占位，实际不会单独调用chat_agent）。"
+    },
+    {
+      "name": "prompt",
+      "desc": "标准三段式Prompt生成Agent，基于@agents/prompt_agent.py，按agent类型和用户输入自动拼装高质量prompt，支持多领域工具/agent统一规范管理。"
+    }
+  ],
+  "priority_order": [
+    "view_web",
+    "intent",
+    "knowledge",
+    "rag",
+    "merge_search",
+    "summary",
+    "prompt"
+  ]
+}
